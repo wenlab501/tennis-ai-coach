@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src blob:; img-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>WEN Tennis Lab｜網球練習</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="ball"></span>WEN Tennis Lab</div><span class="edition">個人教練 · v1.0</span></header>
+<main>
+<nav aria-label="功能"><button data-page="home" aria-current="page">我的練習</button><button data-page="report">單場報告</button><button data-page="stroke">單球分析</button><button data-page="history">歷史比較</button><button data-page="data">資料管理</button></nav>
+<p id="notice" role="status" aria-live="polite"></p>
+<section id="home">
+<div class="hero"><div><small>PERSONAL TENNIS COACH</small><h1>我的練習</h1><p>從本機選取分析報告，回看每一次揮拍。</p></div>
+<div class="actions"><button class="primary" id="import">匯入報告</button><button id="demo">合成示範</button></div></div>
+<div id="sessions"></div>
+</section>
+<section id="report" hidden><h1>單場報告</h1><div id="summary"></div><div id="advice"></div><div id="shots"></div></section>
+<section id="stroke" hidden>
+<h1>單球分析</h1><label>動作 <select id="pick"></select></label>
+<div class="split"><div class="media"><video id="clip" controls playsinline preload="metadata"></video><p id="mediaInfo"></p><button id="addMedia">選取本機短片</button></div>
+<div class="panel"><h2 id="shotTitle"></h2><p id="status"></p><div id="events"></div>
+<label>影格 <input id="seek" type="range" min="0" value="0" step="1"></label>
+<p id="clock"></p><label>軌跡 <select id="joint"></select></label>
+<canvas id="plot" width="640" height="340" aria-label="相對髖中點的二維軌跡及骨架"></canvas>
+<p class="hint">軀幹長度為單位，向上為正。空白表示不可見。手腕軌跡不代表拍頭。</p>
+<div id="metrics"></div><div id="timing"></div></div></div>
+</section>
+<section id="history" hidden><h1>歷史比較</h1>
+<label>拍型 <select id="filter"><option value="forehand">正手</option><option value="backhand">雙手反拍</option><option value="serve">發球</option></select></label>
+<label>鏡位 <select id="view"><option value="">全部</option></select></label>
+<div id="comparison"></div></section>
+<section id="data" hidden><h1>資料管理</h1>
+<div class="panel"><h2>私人報告留在這部裝置</h2>
+<p>在電腦上啟動本機分析，等待 Drive 同步及工作完成。選取產生的 JSON 報告與對應 MP4，檔案只在瀏覽器內讀取。</p>
+<p>報告與回饋存於此瀏覽器的 IndexedDB，容量由裝置決定。短片只在本次分頁有效，重新開啟時可再次選取。清除暫存只影響這個網站的本機副本。</p>
+<button id="add">匯入報告與短片</button> <button id="clear">清除本機暫存</button>
+<p id="storage"></p></div></section>
+<input type="file" id="files" accept=".json,.mp4" multiple hidden>
+<input type="file" id="movies" accept=".mp4" multiple hidden>
+</main>
+<footer>本機分析 · 私人匯入 · 影像投影量測</footer>
+</body>
+</html>
