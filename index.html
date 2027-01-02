@@ -52,7 +52,7 @@
 .filmstrip figcaption,.phase-visual figcaption{font-size:11px;text-align:center;padding:6px 3px;color:#eef7fc}
 .visual-timeline{margin:15px 12% 12px;height:3px;position:relative;background:#70b8d2;display:flex;justify-content:space-between;align-items:center}
 .visual-timeline i{height:12px;width:12px;border:2px solid #10263b;border-radius:50%;background:var(--lime)}
-.visual-caption{display:flex;gap:16px;font-size:12px;color:#d3e7f4}
+.visual-caption{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:#d3e7f4}
 .visual-foot{margin-top:12px;font-size:11px;color:#b5cbd8}
 .chart-visual{background:#fff;color:var(--navy);border:1px solid #d8e5ec}
 .chart-visual .visual-head>span,.chart-visual .visual-foot{color:#5d7180}
@@ -196,7 +196,7 @@
 
 </style>
 <script defer src="./app.js"></script>
-<script defer src="./v21-media.js"></script>
+<script defer src="./v21-media.js?guide=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至主要內容</a>
@@ -241,10 +241,11 @@
       <p class="hero-note">從動作觀察到個人比較，適合正在建立穩定動作的網球學<span class="text-tail">習者。</span></p>
     </div>
     <figure class="hero-media">
-      <video id="hero-video" data-v21-poster="hero.webp" muted playsinline loop preload="metadata" aria-label="正手真實擊球片段，已疊加人體骨架及手腕軌跡"></video>
+      <video id="hero-video" data-v21-poster="hero.webp" muted playsinline loop preload="metadata" aria-label="正手真實擊球片段，已疊加人體骨架、手腕軌跡及個人參考線"></video>
       <div class="hero-media-top"><span><i></i> 真實擊球展示</span><span>FOREHAND</span></div>
       <button class="video-toggle" id="hero-play" type="button" aria-label="播放正手示意" aria-pressed="false">▶ 播放</button>
-      <figcaption><span class="legend"><i class="line bone"></i>骨架</span><span class="legend"><i class="line motion"></i>手腕軌跡</span></figcaption>
+      <figcaption><span class="legend"><i class="line bone"></i>骨架</span><span class="legend"><i class="line motion"></i>手腕軌跡</span><span class="legend"><i class="line reference"></i>個人參考線</span></figcaption>
+      <p style="margin:0;padding:0 14px 10px;color:#d8e6ef;background:#0e2234;font-size:12px">藍色虛線是同場其他 24 球正手前揮的手腕參考路徑。</p>
     </figure>
   </div>
 </section>
@@ -256,7 +257,7 @@
       <div class="step-body"><h3><span>01</span> 拍攝與自動辨識</h3><p>不必逐球剪輯。錄下完整練習，AI 擷取可能的擊球片段；依拍型、鏡位與拍攝日整理，方便<span class="text-tail">回看。</span></p><p class="step-extra">選定練習內容與鏡位後，便能進一步分析適合的動作<span class="text-tail">特徵。</span></p></div>
     </article>
     <article class="step">
-      <figure><img data-v21-image="hero.webp" alt="真實正手影片疊加骨架與手腕近期軌跡" loading="lazy"><figcaption>骨架及手腕軌跡</figcaption></figure>
+      <figure><img data-v21-image="hero.webp" alt="正手骨架、手腕軌跡與個人參考線" loading="lazy"><figcaption>骨架、手腕軌跡與個人參考線</figcaption></figure>
       <div class="step-body"><h3><span>02</span> 動作分析與技術回饋</h3><p>以可見關節追蹤準備、拉拍、前揮和隨揮，觀察屈膝、肩部姿態及手腕高度等<span class="text-tail">特徵。</span></p><p class="step-extra">透過半速與逐幀回看，理解 AI 提示的動作<span class="text-tail">位置。</span></p></div>
     </article>
     <article class="step">
@@ -283,7 +284,7 @@
      <div class="visual-head"><strong>單球回看</strong><span>動作階段觀察</span></div>
      <div class="phase-visual"><figure><img data-v21-image="phase-prepare.webp" alt="同一次正手較早的準備畫面" loading="lazy"><figcaption>準備／拉拍</figcaption></figure><figure><img data-v21-image="phase-swing.webp" alt="同一次正手前揮時的畫面" loading="lazy"><figcaption>向前揮拍</figcaption></figure><figure><img data-v21-image="phase-follow.webp" alt="同一次正手隨揮畫面" loading="lazy"><figcaption>隨揮</figcaption></figure></div>
      <div class="visual-timeline"><i></i><i></i><i></i></div>
-     <div class="visual-caption"><span class="legend"><i class="line bone"></i>骨架</span><span class="legend"><i class="line motion"></i>手腕軌跡</span></div>
+     <div class="visual-caption"><span class="legend"><i class="line bone"></i>骨架</span><span class="legend"><i class="line motion"></i>手腕軌跡</span><span class="legend"><i class="line reference"></i>個人參考線</span></div>
      <div class="visual-foot">同一揮拍的三個回看位置</div>
     </div>
     <div class="feature-copy"><h3>單球分析</h3><p class="feature-question">這一球的動作有什麼<span class="text-tail">特徵？</span></p><p>觀看完整揮拍並聚焦關鍵階段，將人體關節位置、軌跡及局部動作量測連結到影片<span class="text-tail">畫面。</span></p><ul><li>半速、逐幀回看，切換肩、肘、腕關節<span class="text-tail">軌跡。</span></li><li>依動作階段檢視已觀察、值得回看或資料不足<span class="text-tail">項目。</span></li><li>與個人參考線比較，結合影像與球的結果<span class="text-tail">判斷。</span></li></ul><a class="feature-link" href="#analysis">觀看三種拍型的真實影片 ↓</a></div>
@@ -305,8 +306,8 @@
 <section class="method-section" id="method"><div class="wrap section">
   <div class="section-heading"><div><p class="eyebrow">SPORTS SCIENCE × AI</p><h2>不只是回看影片，<br>更理解動作的變化。</h2></div><p>從影片中估計人體關節位置，透過運動學量測與同條件的個人比較，找出值得回看的動作<span class="text-tail">線索。</span></p></div>
   <div class="method-grid">
-    <article class="method-card"><img data-v21-image="hero.webp" alt="真實正手影片上的人體骨架與手腕軌跡" loading="lazy"><div class="method-body"><span class="method-sub">POSE ESTIMATION</span><h3>人體姿態辨識</h3><p>以 MediaPipe 人體姿態估計及 OpenCV 影像處理辨識畫面中的人體關節，依可見度與連續影格判斷可量測<span class="text-tail">程度。</span></p><p class="detail">影像模糊、關節遮擋或人物過小時，保留「資料不足」而非強行<span class="text-tail">評分。</span></p></div></article>
-    <article class="method-card"><img data-v21-image="phase-swing.webp" alt="前揮階段的骨架、關節及手腕運動路徑" loading="lazy"><div class="method-body"><span class="method-sub">VIDEO KINEMATICS</span><h3>運動學與時序分析</h3><p>依影片時間戳追蹤肩、肘、腕及身體姿態，以相對位置、影像投影角度及變化時間觀察拉拍、前揮與<span class="text-tail">隨揮。</span></p><p class="detail">手腕軌跡與拍頭路徑分開判讀；動力鏈時序僅為可見的局部運動<span class="text-tail">線索。</span></p></div></article>
+    <article class="method-card"><img data-v21-image="hero.webp" alt="正手骨架、手腕軌跡與個人參考線" loading="lazy"><div class="method-body"><span class="method-sub">POSE ESTIMATION</span><h3>人體姿態辨識</h3><p>以 MediaPipe 人體姿態估計及 OpenCV 影像處理辨識畫面中的人體關節，依可見度與連續影格判斷可量測<span class="text-tail">程度。</span></p><p class="detail">影像模糊、關節遮擋或人物過小時，保留「資料不足」而非強行<span class="text-tail">評分。</span></p></div></article>
+    <article class="method-card"><img data-v21-image="phase-swing.webp" alt="前揮階段的骨架、手腕軌跡及個人參考線" loading="lazy"><div class="method-body"><span class="method-sub">VIDEO KINEMATICS</span><h3>運動學與時序分析</h3><p>依影片時間戳追蹤肩、肘、腕及身體姿態，以相對位置、影像投影角度及變化時間觀察拉拍、前揮與<span class="text-tail">隨揮。</span></p><p class="detail">手腕軌跡與拍頭路徑分開判讀；動力鏈時序僅為可見的局部運動<span class="text-tail">線索。</span></p></div></article>
     <article class="method-card"><div class="method-plot" role="img" aria-label="統計示意圖，五個揮拍位置相對於個人中位數與中間範圍"><strong>同拍型個人分布</strong><div class="method-sample"><i style="--dy:5px"></i><i style="--dy:-7px"></i><i style="--dy:2px"></i><i style="--dy:-23px;background:#ffbb77"></i><i style="--dy:9px"></i></div><small>個人中位數 · 四分位範圍 · 回看線索</small><small>示意資料</small></div><div class="method-body"><span class="method-sub">PERSONAL BASELINE</span><h3>個人化統計比較</h3><p>將同拍型、鏡位與練習內容的有效揮拍分組，使用中位數、四分位範圍和可比樣本數描述自己的動作<span class="text-tail">分布。</span></p><p class="detail">結合落點、手感與回看選擇練習重點；偏離個人分布不必然等於技術<span class="text-tail">錯誤。</span></p></div></article>
   </div>
   <p class="method-note">目前以單鏡位二維影像觀察為主。真正的球拍與球接觸時間、三維動力鏈、力量傳導和球速仍需額外量測及獨立<span class="text-tail">驗證。</span></p>
